@@ -25,7 +25,18 @@ textarea:focus-visible,input:focus-visible{outline-offset:0}
 <body>
 <noscript style="color:#fff">Goalpost needs JavaScript to run.</noscript>
 <div id="root"></div>
-<script>if('serviceWorker'in navigator&&location.hostname!=='localhost'||new URLSearchParams(location.search).has('sw'))addEventListener('load',function(){navigator.serviceWorker.register('/goalpost/sw.js')})</script>
-<script src="/goalpost/code/static/js/web/entry-3b728c279d46db32e0f20344aee9d26b.js" defer></script>
+<script>
+// Updates show by themselves. The page reloads only on a main page with nothing being typed, so no words are ever lost.
+if ('serviceWorker' in navigator && (location.hostname !== 'localhost' || new URLSearchParams(location.search).has('sw'))) (function () {
+  var had = !!navigator.serviceWorker.controller, waiting = false, last = 0;
+  function calm() { var e = document.activeElement; return /\/(week|season|why|welcome)?$/.test(location.pathname) && !(e && /INPUT|TEXTAREA/.test(e.tagName)); }
+  function show() { if (!waiting || !calm()) return; waiting = false; try { sessionStorage.setItem('goalpost:updated', '1'); } catch (x) {} location.reload(); }
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) { waiting = true; show(); } had = true; });
+  addEventListener('load', function () { navigator.serviceWorker.register('/goalpost/sw.js', { updateViaCache: 'none' }).then(function (r) {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') return; show(); if (Date.now() - last > 60000) { last = Date.now(); r.update().catch(function () {}); } });
+  }).catch(function () {}); });
+})();
+</script>
+<script src="/goalpost/code/static/js/web/entry-c4775b320c5bb42de974c626a19e1be9.js" defer></script>
 </body>
 </html>
