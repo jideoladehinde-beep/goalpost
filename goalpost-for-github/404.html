@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goalpost</title>
+<meta name="description" content="Find the right goals, fix the finish line, and keep coming back.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Goalpost">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/goalpost/manifest.json">
+<link rel="apple-touch-icon" href="/goalpost/apple-touch-icon.png">
+<style>
+html,body{height:100%;margin:0;background:#000;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{overflow:hidden}
+#root{display:flex;height:100%;flex:1}
+:focus-visible{outline:3px solid #6E8F7E;outline-offset:2px}
+input::-webkit-date-and-time-value{text-align:left}
+textarea:focus-visible,input:focus-visible{outline-offset:0}
+</style>
+<link rel="icon" href="/goalpost/favicon.ico"/></head>
+<body>
+<noscript style="color:#fff">Goalpost needs JavaScript to run.</noscript>
+<div id="root"></div>
+<script>if('serviceWorker'in navigator&&location.hostname!=='localhost'||new URLSearchParams(location.search).has('sw'))addEventListener('load',function(){navigator.serviceWorker.register('/goalpost/sw.js')})</script>
+<script src="/goalpost/code/static/js/web/entry-6e72fe005a9d47c2c076ead60ab218ee.js" defer></script>
+</body>
+</html>
